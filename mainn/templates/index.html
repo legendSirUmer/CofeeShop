@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Haven</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex items-center justify-between p-4">
+            <h1 class="text-2xl font-bold text-amber-700">Coffee Haven</h1>
+            <ul class="flex space-x-6 text-lg">
+                <li><a href="#" class="hover:text-amber-600">Home</a></li>
+                <li><a href="#" class="hover:text-amber-600">Menu</a></li>
+                <li><a href="#" class="hover:text-amber-600">Shop</a></li>
+                <li><a href="#" class="hover:text-amber-600">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative w-full h-[80vh] bg-cover bg-center" 
+        style="background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1350&q=80');">
+        
+        <div class="absolute inset-0 bg-black/40"></div>
+
+        <div class="relative z-10 flex flex-col items-center justify-center h-full text-center text-white px-6">
+            <h2 class="text-5xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Discover Your Perfect Brew</h2>
+            <p class="text-xl md:text-2xl mb-6 max-w-2xl drop-shadow-lg">
+                Freshly roasted beans, handcrafted beverages, and a warm atmosphere.
+            </p>
+
+            <a href="#featured"
+               class="px-8 py-3 bg-amber-600 hover:bg-amber-700 rounded-full text-lg font-semibold shadow-lg transition">
+                Explore Our Coffee
+            </a>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+ <section id="featured" class="container mx-auto py-16 px-6">
+    <h2 class="text-4xl font-bold text-center mb-10 text-amber-700">Featured Brews</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+        {% for coffee in coffees %}
+        <div class="bg-white shadow-lg rounded-xl overflow-hidden hover:scale-105 transition transform">
+            <img src="{{ coffee.image.url }}" class="w-full h-56 object-cover">
+           
+            <div class="p-6">
+                <h3 class="text-2xl font-semibold mb-2">{{ coffee.name }}</h3>
+                <p class="text-gray-600 mb-4">{{ coffee.description }}</p>
+                <span class="block text-amber-700 font-bold text-xl">${{ coffee.price }}</span>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center text-gray-600 col-span-3">No featured coffees yet.</p>
+        {% endfor %}
+
+    </div>
+</section>
+
+    <!-- About -->
+    <section class="bg-amber-50 py-16 px-6">
+        <div class="container mx-auto flex flex-col md:flex-row items-center gap-10">
+            
+            <img src="https://images.unsplash.com/photo-1518081461904-9ce4e4f0f090?auto=format&fit=crop&w=900&q=80"
+                 class="w-full md:w-1/2 rounded-xl shadow-lg"/>
+
+            <div class="md:w-1/2">
+                <h2 class="text-4xl font-bold mb-4 text-amber-700">Our Story</h2>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    At Coffee Haven, we believe every cup tells a story. 
+                    Our beans are ethically sourced, freshly roasted, and brewed by passionate baristas.
+                    Whether you’re working, relaxing, or catching up with friends — this is your haven.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-6 text-center">
+        <p>&copy; 2025 Coffee Haven. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
